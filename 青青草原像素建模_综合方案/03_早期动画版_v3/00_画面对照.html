@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>青青草原 · 体素场景对照册</title>
+<style>
+*{box-sizing:border-box}body{background:#f7f6ef;color:#183933;margin:0;font:15px/1.7 "Microsoft YaHei",sans-serif}
+body>header{padding:18px 4.5%;background:#133f35;color:#fff;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header svg{width:46px;height:46px;flex:none}h1{font-size:24px;letter-spacing:.1em;margin:0}header span{display:block;color:#b7d6c3;font-size:12px;letter-spacing:.12em}
+header nav{margin-left:auto;display:flex;gap:15px;flex-wrap:wrap}header a{color:#f6efc3;font-size:14px}a{color:#216c55;text-underline-offset:4px;text-decoration-thickness:1px}
+main{width:min(1440px,92%);margin:24px auto 0}
+button{background:transparent;border:0;padding:10px 16px;cursor:pointer;color:inherit;font:inherit;font-weight:600;border-radius:7px}
+button:hover{background:#e4ecdf}button[aria-pressed=true]{background:#255d46;color:white}button:focus-visible,a:focus-visible{outline:3px solid #d59a43;outline-offset:3px}
+#tabs{border-bottom:1px solid #c7d6c7;display:flex;gap:8px;padding-bottom:12px;flex-wrap:wrap}
+#bar{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:14px 0 18px}#bar button{padding:5px 12px;font-size:14px;border:1px solid #d0dbcf}
+#bar button[aria-pressed=true]{background:#d7eac6;color:#14482e;border-color:#8eb97b}
+article{display:grid;grid-template-columns:minmax(0,1.64fr) minmax(285px,1fr);gap:21px;align-items:start}
+aside{border-bottom:1px solid #ced8cc;padding-bottom:18px}
+figure{margin:0}figcaption{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#547262;margin:7px 0 0;font-size:13px}
+figure img{width:100%;height:auto;display:block;border-radius:10px;background:#f0f1e9}
+#refimg{object-fit:contain;max-height:clamp(180px,26vw,370px);background:#e7eae0}#refs{display:flex;gap:4px;margin:8px 0;flex-wrap:wrap}#refs button{font-size:12px;padding:3px 8px}
+h2{font-size:22px;line-height:1.45;margin:10px 0 4px}p{margin:.45em 0 1em}#label{font:600 13px/1.5 Consolas,monospace;color:#9f5b2b;letter-spacing:.1em}#source{font-size:13px}
+article.wide{display:block}article.wide figure.primary{width:min(1100px,100%);margin:auto}article.wide #mainimg{max-height:64vh;object-fit:contain;background:transparent}article.wide aside{width:min(1100px,100%);margin:auto}
+.step{display:flex;justify-content:space-between;align-items:center;margin:14px 0}#count{color:#577067;font:14px Consolas}
+footer{padding:16px 0 28px;border-top:1px solid #c7d6c7;font-size:13px;color:#577067}
+@media(max-width:850px){article{display:block}aside{margin-top:20px}#refimg{max-height:340px}header nav{margin:0}#tabs{gap:0}button{padding:6px 8px}h1{font-size:21px}}
+</style></head>
+<body>
+<header>
+<svg viewBox="0 0 48 48" shape-rendering="crispEdges" aria-hidden="true"><path fill="#adcf66" d="M2 28h44v12H2z"/><path fill="#ecd09d" d="M2 39h44v5H2z"/><path fill="#fff7da" d="M8 15h5v-5h8V7h7v3h8v5h4v15h-5v5H13v-5H8z"/><path fill="#f1b06e" d="M4 10h9v5H9v5H5zM35 10h9v10h-5v-5h-4z"/><path fill="#254231" d="M15 21h4v5h-4zM29 21h4v5h-4zM22 27h4v3h-4z"/></svg>
+<div><h1>青青草原</h1><span>初代动画风格　/　体素模型对照册</span></div>
+<nav><a href="青青草原_九角色版.blend" download>九角色工程 ↓</a><a href="青青草原_早期动画版.blend" download>纯场景工程 ↓</a><a href="核对说明.md">核对说明</a></nav></header>
+<main>
+<nav id="tabs" aria-label="类别"></nav><nav id="bar" aria-label="画面"></nav>
+<article id="spread"><figure class="primary"><a id="mainlink" target="_blank"><img id="mainimg" alt=""></a><figcaption><span id="caption"></span><a target="_blank" id="big">打开原尺寸 ↗</a></figcaption></figure>
+<aside><div id="label"></div><h2 id="title"></h2><p id="copy"></p><figure id="reffig"><a target="_blank" id="reflink"><img id="refimg" alt=""></a><figcaption>参考资料 <span>按下方标签切换</span></figcaption><div id="refs"></div></figure><a id="source" target="_blank" rel="noopener"></a></aside></article>
+<div class="step"><button id="prev">← 上一张</button><span id="count"></span><button id="next">下一张 →</button></div>
+<footer>画面均从 Blender 5.0 保存工程渲染。场景综合早期多集资料，坐标与站位属于沙盘设计。参考画面用于造型核对，部分来自资料包或跨时期对照图，版权归原权利人。按键盘左右键可翻页。</footer></main>
+<script>
+const official='https://www.22dm.com/drama/dr_1.html',village='https://wapbaike.baidu.com/item/羊村/70871',red='https://yule.sohu.com/20101224/n278493626.shtml',cub='https://bkso.baidu.com/item/小灰灰/4720041',wiki=name=>'https://xyy.huijiwiki.com/wiki/'+name;
+const house=['喜羊羊家','沸羊羊家','懒羊羊家','美羊羊家','暖羊羊家'];
+const goat=['喜羊羊','美羊羊','懒羊羊','沸羊羊','暖羊羊','慢羊羊','灰太狼','红太狼','小灰灰'];
+const sources=[
+['13_角色_喜羊羊经典立绘.png'],['美羊羊_配饰对照.jpg'],['懒羊羊_发型对照.png'],['沸羊羊_服饰对照.png'],['暖羊羊_挎包对照.jpg'],['慢羊羊_面部对照.jpg'],['14_角色_灰太狼经典立绘.png'],['红太狼_冠袍对照.jpg','红太狼_全身对照.png'],['小灰灰_旧新对照.png']];
+const detail=['卷曲额毛、向外弯的棕角、蓝色项圈和金铃铛。左侧抬手向来客招呼。','两侧各一枚粉色圆点蝴蝶结，搭配粉角、围巾和鞋。','雪糕状顶毛、豆眼、黄口水巾和赤脚。手里的青草蛋糕是场景道具。','棕肤、浓眉、蓝臂带和棕色凉鞋，双手叉腰。','较宽的身形、带毛的手臂、红鞋、粉色心形挎包。相对身高按沙盘取景压缩。','圆框眼镜、白眉和白胡须，保留头顶嫩草与木手杖。','橙帽带黄补丁，正面右耳有缺口，另一侧脸颊有缝合状刀疤，围黄色三角巾。','保留灰狼面部、紫色眼影、痣、金冠、红袍和手持平底锅。','采用对照图上半部的垂耳、额毛、短身和蓝色背带裤。小灰灰来自初代后段。'];
+const fmt=(n,t,folder='角色预览')=>folder+'/'+String(n).padStart(2,'0')+'_'+t+'.png';
+const row=(n,t,body,refs=[],link=official,env=false)=>({name:t,img:fmt(n,t,env?'预览':'角色预览'),body,refs,link});
+const env=(n,t,body,refs,link)=>row(n,t,body,refs,link,true);
+const hs=[['喜羊羊家_经典.png','喜羊羊家_经典_正面.png'],['沸羊羊家_外貌_旧版.jpg'],['懒羊羊家_经典.png'],['美羊羊家_经典.png'],['暖羊羊家_经典2.png','暖羊羊家_经典1.png']];
+const groups=[
+['总览',[
+row(0,'九人全景','从吊桥进村，铁门正对主路。喜羊羊在村口，美羊羊与懒羊羊在路上，慢羊羊在学校，沸羊羊与暖羊羊在操场。灰太狼守在桥外，红太狼和小灰灰在狼堡前。'),
+row(1,'六羊三狼','从左到右依次为慢羊羊、沸羊羊、懒羊羊、喜羊羊、美羊羊、暖羊羊、灰太狼、小灰灰、红太狼。合影和沙盘用的是同一套角色网格。'),
+row(17,'背面','背面可查看体积、尾巴和头饰。九位角色均可单独移动，造型为静态姿势。'),
+env(1,'全景','不带角色的建筑底稿。按早期动画画面综合设计，围栏和河道为适应画幅有所压缩。'),
+env(6,'全域俯视','主视图与俯视图统一为左村右堡。正上方为沙盘 +Y，右侧为 +X。方位仅供工程定位。'),
+env(7,'羊村俯视','村中心留出通往校门的土路。校园东侧保留一处草地运动场，球场数量及位置属于取景安排。',['大肥羊学校_足球场.png'],wiki('大肥羊学校'))]],
+['角色在场景中',[
+row(2,'喜羊羊','铁门外、木桥内侧。抬手的姿势和站位由模型设计。',sources[0],village),
+row(3,'美羊羊与懒羊羊','主路上两位小羊面向彼此。以蝴蝶结、围巾和口水巾区分人物。',[...sources[1],...sources[2]],village),
+row(4,'沸羊羊与暖羊羊','运动场边。留出球门和看台，把足球放在两位小羊之间。',[...sources[3],...sources[4],'大肥羊学校_足球场.png'],village),
+row(5,'慢羊羊','站在教学楼前的喷泉旁。',sources[5],village),
+row(6,'灰太狼','从魔鬼森林一侧看过桥去，身后可见羊村铁门。',[...sources[6],'吊桥_狼堡视角.png'],wiki('羊村大门')),
+row(7,'红太狼与小灰灰','狼堡门前。两人的身高差、站姿和朝向为本次设计。',[...sources[7],...sources[8]],red)]],
+['角色单人像',goat.map((t,i)=>row(8+i,t,detail[i],sources[i],i===8?cub:i===7?red:i===6?'https://yule.sohu.com/20101224/n278493438.shtml':village))],
+['场景对照',[
+env(2,'羊村大门','按 2005 版正面图制作木纹羊脸、短弯角、红黑与蓝红绿图腾、绿叶、黑铁双门及后方两座草顶岗楼。',['羊村大门_2005.png'],wiki('羊村大门')),
+env(5,'青青河吊桥','官网文字提到石桥。近景能直接看到木板、绳索和木桩，桥头正对铁门。这里选用画面中的吊桥，桥板留有磨损和缺口。',['吊桥_狼堡视角.png','吊桥.png','魔鬼森林.png'],wiki('羊村大门')),
+env(3,'大肥羊学校','木牌坊、白篱、双弧喷泉、山墙钟、屋顶望远镜和两翼校舍。校名按有字画面制作，部分版本的木牌留白。',['06_建筑_大肥羊学校_牌坊钟面喷泉.png','大肥羊学校_经典.png','07_建筑_大肥羊学校_望远镜与草坡视角.jpg'],wiki('大肥羊学校')),
+env(9,'实验室入口','蓝灰色斜入口位于校舍边。下行箭头与朝向参考两个角度，具体位置按沙盘选定。',['羊村实验室_经典_外景2.png','羊村实验室_经典_外景1.png'],wiki('羊村实验室')),
+env(8,'地下实验室','在工程中关闭 06 集合可看见楼梯、绿色实验缸、多屏控制台和器皿台。',['羊村实验室_经典_内饰.png'],wiki('羊村实验室')),
+env(4,'狼堡','紫灰方堡、错高屋顶双塔、低侧塔、爪印与黑色拱窗。林中保留带树洞的宽冠树。',['10_狼堡_白天林间双塔远景.png','12_狼堡_夜晚正面全貌与灰太狼.jpg','魔鬼森林.png'],wiki('狼堡'))]],
+['住宅对照',house.map((t,i)=>env(10+i,t,['白墙、弧形黄顶、青绿百叶、蓝角门框、侧面木阳台及条纹窗篷。','蓝黑屋檐、灰石墙脚和二层挑台。与懒羊羊家在同一侧。','三层黄白住宅，突出雨棚、枕头形顶楼、烟囱和电视天线。','粉白双弧顶、二层露台、拱窗、白篱和小花坛。','早期有两种外景，这里采用第一张参考中的品红卷边顶，另保留粉色弧顶对照。'][i],hs[i],wiki(t)))]
+];
+const get=id=>document.getElementById(id);
+let g=0,k=0;
+function button(txt,fn,active){const b=document.createElement('button');b.type='button';b.textContent=txt;b.onclick=fn;b.setAttribute('aria-pressed',active?'true':'false');return b}
+function show(a,b){
+g=a;k=b;
+get('tabs').replaceChildren(...groups.map(([t,r],i)=>button(t,()=>show(i,0),i===g)));
+const list=groups[g][1],entry=list[k];
+get('bar').replaceChildren(...list.map((e,i)=>button(e.name,()=>show(g,i),k===i)));
+get('mainimg').src=get('mainlink').href=get('big').href=entry.img;
+get('mainimg').alt=get('title').textContent=entry.name;
+get('copy').textContent=entry.body;
+get('count').textContent=String(k+1).padStart(2,'0')+' / '+String(list.length).padStart(2,'0');
+get('label').textContent=groups[g][0]+'   /   '+String(k+1).padStart(2,'0');
+get('caption').textContent=entry.img.startsWith('预览/')?'纯场景工程 · 实际渲染':'九角色工程 · 实际渲染';
+get('spread').classList.toggle('wide',!entry.refs.length);get('reffig').hidden=!entry.refs.length;
+function compare(i){
+let r=entry.refs[i];get('refimg').src=get('reflink').href='画面依据/'+r;
+get('refimg').alt=r;get('refs').replaceChildren(...entry.refs.map((x,n)=>button(x.replace(/\.\w+$/,'').replace(/^\d+_/,'').replaceAll('_',' · '),()=>compare(n),i===n)));
+}
+if(entry.refs.length)compare(0);
+get('source').href=entry.link;
+get('source').textContent=entry.link===official?'原创动力 · 系列简介 ↗':entry.link.includes('huijiwiki')?'羊羊百科 · 版本资料 ↗':'查阅角色资料 ↗';
+}
+function step(d){let n=k+d;if(n<0){let a=(g+groups.length-1)%groups.length;show(a,groups[a][1].length-1)}else if(n>=groups[g][1].length)show((g+1)%groups.length,0);else show(g,n)}
+get('prev').onclick=()=>step(-1);get('next').onclick=()=>step(1);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+show(0,0);
+</script></body></html>

@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+*.blend1
+*.blend2
+.DS_Store
+Thumbs.db
+
+# Duplicate packaged archive (>50 MB, contents already tracked under 03_早期动画版_v3/)
+青青草原像素建模_综合方案/青青草原_早期动画九角色_完整工程.zip
